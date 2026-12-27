@@ -33,10 +33,34 @@
         <app-icon button-leading name="tasks" />
         Leading icon
       </app-button>
-      <app-button variant="secondary" (pressed)="press()">
-        Trailing icon
-        <app-icon button-trailing name="chevron-down" />
-      </app-button>
+      <div class="ui-kit__dropdown">
+        <app-button variant="secondary" (pressed)="toggleDropdown()">
+          {{ selectedDropdownOption() || 'Trailing icon' }}
+          <app-icon
+            button-trailing
+            class="ui-kit__dropdown-arrow"
+            [class.ui-kit__dropdown-arrow--open]="dropdownOpen()"
+            name="chevron-down"
+          />
+        </app-button>
+
+        @if (dropdownOpen()) {
+          <ul class="ui-kit__dropdown-menu" aria-label="Button options">
+            @for (option of dropdownOptions; track option) {
+              <li>
+                <button
+                  type="button"
+                  class="ui-kit__dropdown-item"
+                  [class.ui-kit__dropdown-item--active]="selectedDropdownOption() === option"
+                  (click)="selectDropdownOption(option)"
+                >
+                  {{ option }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
     </div>
 
     <p class="ui-kit__caption">Full width</p>

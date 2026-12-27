@@ -1,3 +1,5 @@
+@use 'mixins';
+
 .ui-kit {
   display: flex;
   flex-direction: column;
@@ -39,6 +41,65 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
+  }
+
+  &__dropdown {
+    position: relative;
+  }
+
+  &__dropdown-arrow {
+    transition: transform var(--transition-fast);
+
+    &--open {
+      transform: rotate(var(--arrow-open-rotation));
+    }
+  }
+
+  &__dropdown-menu {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    left: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 100%;
+    margin: 0;
+    padding: var(--space-1);
+    list-style: none;
+    background: var(--color-surface-raised);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  &__dropdown-item {
+    display: block;
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    text-align: left;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+
+    @include mixins.focus-ring;
+
+    &:hover {
+      color: var(--color-text);
+      background: var(--color-primary-soft);
+    }
+
+    &--active {
+      color: var(--color-text);
+      background: var(--color-primary-soft);
+    }
   }
 
   &__status {
