@@ -11,6 +11,15 @@ html {
   color-scheme: dark;
 }
 
+html,
+body {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
