@@ -29,5 +29,12 @@ describe('HeaderComponent', () => {
     await fixture.whenStable();
 
     expect(actions.darkTheme()).toBe(false);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+
+    actions.themeToggle.emit();
+    await fixture.whenStable();
+
+    expect(actions.darkTheme()).toBe(true);
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
 });
