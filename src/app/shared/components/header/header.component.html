@@ -1,0 +1,10 @@
+<header class="app-header">
+  <app-header-brand class="app-header__brand" tagline="Build · Practice · Grow" />
+
+  <app-header-search class="app-header__search" [query]="searchQuery" />
+
+  <div class="app-header__actions">
+    <app-header-actions [darkTheme]="darkTheme()" (themeToggle)="toggleTheme()" />
+    <app-header-user-profile [user]="currentUser" (profileMenuToggle)="toggleProfileMenu()" />
+  </div>
+</header>

@@ -1,0 +1,108 @@
+<article class="ui-kit">
+  <header class="ui-kit__intro">
+    <h1 class="ui-kit__title">UI Kit</h1>
+    <p class="ui-kit__lead">Reusable building blocks of Angular Quest.</p>
+  </header>
+
+  <section class="ui-kit__section" aria-labelledby="ui-kit-buttons">
+    <h2 id="ui-kit-buttons" class="ui-kit__heading">Buttons</h2>
+
+    <p class="ui-kit__caption">Variants</p>
+    <div class="ui-kit__row ui-kit__row--variants">
+      @for (variant of variants; track variant) {
+        <app-button [variant]="variant" (pressed)="press()">{{ variant }}</app-button>
+      }
+    </div>
+
+    <p class="ui-kit__caption">Sizes</p>
+    <div class="ui-kit__row ui-kit__row--sizes">
+      @for (size of sizes; track size) {
+        <app-button [size]="size" (pressed)="press()">Size {{ size }}</app-button>
+      }
+    </div>
+
+    <p class="ui-kit__caption">States</p>
+    <div class="ui-kit__row ui-kit__row--states">
+      <app-button [disabled]="true" (pressed)="press()">Disabled</app-button>
+      <app-button [loading]="true" (pressed)="press()">Loading</app-button>
+    </div>
+
+    <p class="ui-kit__caption">With icons</p>
+    <div class="ui-kit__row ui-kit__row--icons">
+      <app-button (pressed)="press()">
+        <app-icon button-leading name="tasks" />
+        Leading icon
+      </app-button>
+      <div class="ui-kit__dropdown">
+        <app-button variant="secondary" (pressed)="toggleDropdown()">
+          {{ selectedDropdownOption() || 'Trailing icon' }}
+          <app-icon
+            button-trailing
+            class="ui-kit__dropdown-arrow"
+            [class.ui-kit__dropdown-arrow--open]="dropdownOpen()"
+            name="chevron-down"
+          />
+        </app-button>
+
+        @if (dropdownOpen()) {
+          <ul class="ui-kit__dropdown-menu" aria-label="Button options">
+            @for (option of dropdownOptions; track option) {
+              <li>
+                <button
+                  type="button"
+                  class="ui-kit__dropdown-item"
+                  [class.ui-kit__dropdown-item--active]="selectedDropdownOption() === option"
+                  (click)="selectDropdownOption(option)"
+                >
+                  {{ option }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+
+    <p class="ui-kit__caption">Full width</p>
+    <app-button [fullWidth]="true" (pressed)="press()">Full width button</app-button>
+
+    <p class="ui-kit__status" aria-live="polite">Presses: {{ pressCount() }}</p>
+  </section>
+
+  <section class="ui-kit__section" aria-labelledby="ui-kit-sidebar">
+    <h2 id="ui-kit-sidebar" class="ui-kit__heading">Sidebar components</h2>
+
+    <p class="ui-kit__caption">Navigation items</p>
+    <ul class="ui-kit__nav">
+      @for (item of navItems; track item.id) {
+        <li>
+          <app-sidebar-nav-item
+            [item]="item"
+            [active]="item.id === activeNavItem()"
+            [activeChildId]="activeNavItem()"
+            (itemSelected)="activeNavItem.set($event)"
+          />
+        </li>
+      }
+    </ul>
+
+    <p class="ui-kit__caption">Motivational card</p>
+    <div class="ui-kit__card">
+      <app-sidebar-motivational-card (action)="cardActionCount.update((count) => count + 1)" />
+    </div>
+    <p class="ui-kit__status" aria-live="polite">Card actions: {{ cardActionCount() }}</p>
+  </section>
+
+  <section class="ui-kit__section" aria-labelledby="ui-kit-icons">
+    <h2 id="ui-kit-icons" class="ui-kit__heading">Icons</h2>
+
+    <ul class="ui-kit__icons">
+      @for (name of iconNames; track name) {
+        <li class="ui-kit__icon">
+          <app-icon [name]="name" />
+          <span>{{ name }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+</article>

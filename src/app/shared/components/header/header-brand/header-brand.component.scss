@@ -1,0 +1,29 @@
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  white-space: nowrap;
+
+  &__logo {
+    flex-shrink: 0;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    object-fit: contain;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: var(--line-height-tight);
+  }
+
+  &__name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &__tagline {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+}

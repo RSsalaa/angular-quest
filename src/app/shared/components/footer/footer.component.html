@@ -1,0 +1,31 @@
+<footer class="app-footer">
+  <p class="app-footer__team">
+    {{ teamName() }}
+    <span aria-hidden="true">·</span>
+    <a class="app-footer__link" [href]="teamGitHubUrl()" target="_blank" rel="noopener noreferrer">
+      Repository
+    </a>
+  </p>
+
+  <ul class="app-footer__members" aria-label="Team members">
+    @for (member of teamMembers(); track member.githubUrl) {
+      <li>
+        <a
+          class="app-footer__link"
+          [href]="member.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ member.name }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <p class="app-footer__meta">
+    <span>&copy; {{ year() }}</span>
+    <a class="app-footer__link" [href]="courseUrl()" target="_blank" rel="noopener noreferrer">
+      {{ courseName() }}
+    </a>
+  </p>
+</footer>

@@ -1,0 +1,9 @@
+<section class="motivational-card">
+  <h3 class="motivational-card__title">{{ title() }}</h3>
+  <p class="motivational-card__text">{{ text() }}</p>
+  <div class="motivational-card__action">
+    <app-button variant="primary" size="sm" [fullWidth]="true" (pressed)="action.emit()">
+      {{ buttonLabel() }}
+    </app-button>
+  </div>
+</section>

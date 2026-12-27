@@ -1,0 +1,37 @@
+@use 'mixins';
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  &__button {
+    display: grid;
+    place-items: center;
+    padding: var(--space-2);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+
+    @include mixins.focus-ring;
+
+    &:hover {
+      background: var(--color-surface-raised);
+    }
+
+    &:active {
+      background: var(--color-primary-soft);
+    }
+  }
+
+  &__icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: var(--icon-stroke-width);
+    stroke-linejoin: round;
+  }
+}
