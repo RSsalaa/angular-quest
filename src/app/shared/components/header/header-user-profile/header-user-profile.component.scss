@@ -71,7 +71,7 @@
     height: var(--icon-size);
     fill: none;
     stroke: var(--color-text-muted);
-    stroke-width: 2;
+    stroke-width: var(--icon-stroke-width);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
