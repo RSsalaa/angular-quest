@@ -82,3 +82,34 @@
   --sidebar-width: 16rem;
   --search-max-width: 32rem;
 }
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f4f7fc;
+  --color-surface: #ffffff;
+  --color-surface-raised: #eef2fa;
+  --color-border: #d7dfef;
+  --color-text: #0f172a;
+  --color-text-muted: #4b5b76;
+
+  --color-primary: #4e5bfa;
+  --color-primary-hover: #3f4be0;
+  --color-primary-active: #323dc9;
+  --color-primary-soft: #e0e5ff;
+  --color-on-primary: #ffffff;
+  --color-link: #3652d9;
+  --color-brand: #d92642;
+  --color-focus: #4e5bfa;
+
+  --color-success: #0f9d74;
+  --color-success-soft: #d9f5ec;
+  --color-danger: #d92b49;
+  --color-danger-soft: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  --color-warning: #c8870b;
+  --color-warning-soft: color-mix(in srgb, var(--color-warning) 14%, transparent);
+  --color-info: #1f7bc9;
+  --color-info-soft: color-mix(in srgb, var(--color-info) 14%, transparent);
+
+  --shadow-md: 0 0.5rem 1.5rem rgb(15 23 42 / 10%);
+}

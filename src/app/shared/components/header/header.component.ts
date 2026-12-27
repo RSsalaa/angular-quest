@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, DOCUMENT, inject, signal } from '@angular/core';
 import { MOCK_HEADER_USER } from '../../mocks/header-user.mock';
 import { HeaderActionsComponent } from './header-actions/header-actions.component';
 import { HeaderBrandComponent } from './header-brand/header-brand.component';
@@ -17,6 +17,8 @@ import { HeaderUserProfileComponent } from './header-user-profile/header-user-pr
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+  private readonly document = inject(DOCUMENT);
+
   protected readonly currentUser = MOCK_HEADER_USER;
   protected readonly searchQuery = '';
   protected readonly darkTheme = signal(true);
@@ -24,6 +26,12 @@ export class HeaderComponent {
 
   protected toggleTheme(): void {
     this.darkTheme.update((isDark) => !isDark);
+
+    if (this.darkTheme()) {
+      this.document.documentElement.removeAttribute('data-theme');
+    } else {
+      this.document.documentElement.setAttribute('data-theme', 'light');
+    }
   }
 
   protected toggleProfileMenu(): void {

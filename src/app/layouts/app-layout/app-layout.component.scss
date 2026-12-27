@@ -23,6 +23,7 @@
 
   &__sidebar {
     grid-area: sidebar;
+    min-width: 0;
   }
 
   &__main {
@@ -49,7 +50,13 @@
 
     &__sidebar,
     &__main {
+      overflow-x: hidden;
       overflow-y: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
   }
 }

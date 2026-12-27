@@ -72,4 +72,23 @@ describe('UiKitComponent', () => {
 
     expect(element.querySelectorAll('.ui-kit__icons app-icon')).toHaveLength(MOCK_NAV_ITEMS.length);
   });
+
+  it('toggles the trailing icon dropdown and selects an option', async () => {
+    const { fixture, element } = await render();
+    const toggle = element.querySelector<HTMLButtonElement>('.ui-kit__dropdown app-button button');
+
+    expect(element.querySelector('.ui-kit__dropdown-menu')).toBeNull();
+
+    toggle?.click();
+    await fixture.whenStable();
+
+    const items = element.querySelectorAll<HTMLButtonElement>('.ui-kit__dropdown-item');
+    expect(items).toHaveLength(3);
+
+    items[1]?.click();
+    await fixture.whenStable();
+
+    expect(element.querySelector('.ui-kit__dropdown-menu')).toBeNull();
+    expect(toggle?.textContent?.trim()).toBe('Components');
+  });
 });

@@ -35,8 +35,21 @@ export class UiKitComponent {
   protected readonly pressCount = signal(0);
   protected readonly activeNavItem = signal('dashboard');
   protected readonly cardActionCount = signal(0);
+  protected readonly dropdownOpen = signal(false);
+  protected readonly selectedDropdownOption = signal('');
+  protected readonly dropdownOptions = ['Fundamentals', 'Components', 'Signals'];
 
   protected press(): void {
     this.pressCount.update((count) => count + 1);
+  }
+
+  protected toggleDropdown(): void {
+    this.press();
+    this.dropdownOpen.update((open) => !open);
+  }
+
+  protected selectDropdownOption(option: string): void {
+    this.selectedDropdownOption.set(option);
+    this.dropdownOpen.set(false);
   }
 }
