@@ -139,7 +139,7 @@
     border: var(--focus-width) solid currentColor;
     border-top-color: transparent;
     border-radius: var(--radius-full);
-    animation: button-spin calc(5 * var(--transition-fast)) linear infinite;
+    animation: button-spin var(--spinner-duration) linear infinite;
   }
 }
 
